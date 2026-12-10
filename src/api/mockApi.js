@@ -22,16 +22,36 @@ export function getTasks() {
     });
 }
 
-export function updateTaskAPI(taskId, newStatus) {
-  return fetch("https://dummyjson.com/todos/" + taskId, {
-    method: "PUT",
+export function createTaskAPI(newTask) {
+  return fetch("https://dummyjson.com/todos/add", {
+    method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ completed: newStatus === "done" }),
-  })
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      return data;
-    });
+    body: JSON.stringify({
+      todo: newTask.title,
+      completed: false,
+      userId: 1,
+    }),
+  }).then(function (response) {
+    return response.json();
+  });
+}
+
+export function deleteTaskAPI(taskId) {
+  return fetch("https://dummyjson.com/todos/" + taskId, {
+    method: "DELETE",
+  }).then(function (response) {
+    return response.json();
+  });
+}
+
+export function updateTaskStatusAPI(taskData, simulateError) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      if (simulateError === true) {
+        reject(new Error("Simulated API Error: Failed to update task."));
+      } else {
+        resolve(taskData);
+      }
+    }, 1000);
+  });
 }

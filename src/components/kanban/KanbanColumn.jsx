@@ -6,9 +6,7 @@ import {
 import TaskCard from "./TaskCard";
 
 function KanbanColumn(props) {
-  const { setNodeRef } = useDroppable({
-    id: props.id,
-  });
+  const { setNodeRef } = useDroppable({ id: props.id });
 
   let taskIds = [];
   for (let i = 0; i < props.tasks.length; i++) {
@@ -30,7 +28,14 @@ function KanbanColumn(props) {
       <div className="flex-1">
         <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
           {props.tasks.map(function (task) {
-            return <TaskCard key={task.id} task={task} />;
+            return (
+              <TaskCard
+                key={task.id}
+                task={task}
+                onEdit={props.onEdit}
+                onDelete={props.onDelete}
+              />
+            );
           })}
         </SortableContext>
       </div>
